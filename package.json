@@ -1,0 +1,78 @@
+{
+  "name": "method-lens",
+  "displayName": "method-lens",
+  "description": "Smart method inspector for PHP and JS",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:php"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "method-lens.openFile",
+        "title": "Method Lens: Open File"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "method-lens-container",
+          "title": "Method Lens",
+          "icon": "images/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "method-lens-container": [
+        {
+          "type": "webview",
+          "id": "method-lens.sidebar",
+          "name": "Method Inspector",
+          "icon": "images/view-icon.svg"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Method Lens",
+      "properties": {
+        "methodLens.anthropicApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your OpenRouter API key (openrouter.ai) for AI-generated doc summaries"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.116.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.90.0"
+  }
+}
